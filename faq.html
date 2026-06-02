@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ | NexusTopUp</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { darkMode: 'class', theme: { extend: { colors: { gaming: { dark: '#0f172a', card: '#1e293b', neon: '#10b981', hover: '#34d399' } } } } }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gaming-dark text-white font-sans antialiased flex flex-col min-h-screen">
+
+    <nav class="bg-gaming-card border-b border-gray-800 p-4 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="font-bold text-xl tracking-wider"><i class="fa-solid fa-gamepad text-gaming-neon mr-2"></i>NEXUS<span class="text-gaming-neon">TOPUP</span></a>
+        </div>
+    </nav>
+
+    <main class="flex-grow max-w-4xl mx-auto px-4 py-12 w-full">
+        
+        <div class="text-center mb-12">
+            <h1 class="text-4xl font-bold mb-4">Frequently Asked Questions</h1>
+            <p class="text-gray-400">Everything you need to know about purchasing, payments, and your account.</p>
+        </div>
+
+        <div class="space-y-6">
+            <!-- FAQ Item 1 -->
+            <div class="bg-gaming-card border border-gray-800 rounded-xl overflow-hidden shadow-lg">
+                <input type="checkbox" id="faq1" class="peer hidden">
+                <label for="faq1" class="flex justify-between items-center p-5 cursor-pointer hover:bg-gray-800 transition">
+                    <h3 class="font-bold text-lg">How long does a top-up take?</h3>
+                    <i class="fa-solid fa-chevron-down text-gaming-neon peer-checked:rotate-180 transition-transform"></i>
+                </label>
+                <div class="hidden peer-checked:block p-5 pt-0 text-gray-400 border-t border-gray-800 mt-2">
+                    Our top-ups are fully automated. Once your payment is verified (usually within seconds via DuitNow or GrabPay), the items are instantly credited to your game account. In rare cases of network congestion, it may take up to 15 minutes.
+                </div>
+            </div>
+
+            <!-- FAQ Item 2 -->
+            <div class="bg-gaming-card border border-gray-800 rounded-xl overflow-hidden shadow-lg">
+                <input type="checkbox" id="faq2" class="peer hidden">
+                <label for="faq2" class="flex justify-between items-center p-5 cursor-pointer hover:bg-gray-800 transition">
+                    <h3 class="font-bold text-lg">What payment methods do you accept?</h3>
+                    <i class="fa-solid fa-chevron-down text-gaming-neon peer-checked:rotate-180 transition-transform"></i>
+                </label>
+                <div class="hidden peer-checked:block p-5 pt-0 text-gray-400 border-t border-gray-800 mt-2">
+                    We currently accept DuitNow QR, Touch 'n Go eWallet, GrabPay, Boost, and standard FPX Online Banking. All transactions are securely processed and encrypted.
+                </div>
+            </div>
+
+            <!-- FAQ Item 3 -->
+            <div class="bg-gaming-card border border-gray-800 rounded-xl overflow-hidden shadow-lg">
+                <input type="checkbox" id="faq3" class="peer hidden">
+                <label for="faq3" class="flex justify-between items-center p-5 cursor-pointer hover:bg-gray-800 transition">
+                    <h3 class="font-bold text-lg">I entered the wrong Player ID. Can I get a refund?</h3>
+                    <i class="fa-solid fa-chevron-down text-gaming-neon peer-checked:rotate-180 transition-transform"></i>
+                </label>
+                <div class="hidden peer-checked:block p-5 pt-0 text-gray-400 border-t border-gray-800 mt-2">
+                    Because digital goods are delivered instantly, we cannot process refunds or reversals for successful transactions sent to the wrong ID. <strong>Please double-check your Player ID</strong> before confirming your purchase. If the transaction failed, you will be automatically refunded within 24-48 hours.
+                </div>
+            </div>
+            
+             <!-- FAQ Item 4 -->
+             <div class="bg-gaming-card border border-gray-800 rounded-xl overflow-hidden shadow-lg">
+                <input type="checkbox" id="faq4" class="peer hidden">
+                <label for="faq4" class="flex justify-between items-center p-5 cursor-pointer hover:bg-gray-800 transition">
+                    <h3 class="font-bold text-lg">Do I need an account to make a purchase?</h3>
+                    <i class="fa-solid fa-chevron-down text-gaming-neon peer-checked:rotate-180 transition-transform"></i>
+                </label>
+                <div class="hidden peer-checked:block p-5 pt-0 text-gray-400 border-t border-gray-800 mt-2">
+                    No, you can easily checkout as a guest. However, creating an account allows you to save your Player IDs, track your order history, and earn loyalty points for future discounts.
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-12 text-center">
+            <p class="text-gray-400 mb-4">Still have questions?</p>
+            <a href="contact.html" class="inline-block bg-gaming-neon text-gaming-dark px-6 py-3 rounded font-bold hover:bg-gaming-hover transition">Contact Support</a>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Users | NexusTopUp Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { darkMode: 'class', theme: { extend: { colors: { gaming: { dark: '#0f172a', card: '#1e293b', neon: '#10b981', primary: '#3b82f6' } } } } }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gaming-dark text-white font-sans antialiased flex h-screen overflow-hidden">
+
+    <aside class="w-64 bg-gaming-card border-r border-gray-800 flex flex-col hidden md:flex">
+        <div class="h-16 flex items-center px-6 border-b border-gray-800">
+            <span class="font-bold text-xl tracking-wider text-gaming-primary"><i class="fa-solid fa-shield-halved mr-2"></i>ADMIN<span class="text-white">PANEL</span></span>
+        </div>
+        <nav class="flex-grow p-4 space-y-2 overflow-y-auto">
+            <a href="dashboard.html" class="block text-gray-400 hover:bg-gray-800 hover:text-white px-4 py-2 rounded-lg transition"><i class="fa-solid fa-chart-line w-6"></i> Overview</a>
+            <a href="orders.html" class="block text-gray-400 hover:bg-gray-800 hover:text-white px-4 py-2 rounded-lg transition"><i class="fa-solid fa-cart-shopping w-6"></i> Orders</a>
+            <a href="products.html" class="block text-gray-400 hover:bg-gray-800 hover:text-white px-4 py-2 rounded-lg transition"><i class="fa-solid fa-box-open w-6"></i> Products</a>
+            <a href="users.html" class="block bg-gaming-primary bg-opacity-10 text-gaming-primary font-bold px-4 py-2 rounded-lg"><i class="fa-solid fa-users w-6"></i> Users</a>
+            <a href="payments.html" class="block text-gray-400 hover:bg-gray-800 hover:text-white px-4 py-2 rounded-lg transition"><i class="fa-solid fa-qrcode w-6"></i> Payments</a>
+        </nav>
+    </aside>
+
+    <main class="flex-grow flex flex-col h-screen overflow-y-auto">
+        <header class="h-16 bg-gaming-card border-b border-gray-800 flex items-center justify-between px-6 sticky top-0 z-10">
+            <h1 class="text-xl font-bold">User Database</h1>
+        </header>
+
+        <div class="p-6">
+            <div class="bg-gaming-card rounded-xl border border-gray-800 shadow-lg overflow-hidden">
+                <div class="p-4 border-b border-gray-800">
+                    <div class="relative w-full max-w-md">
+                        <i class="fa-solid fa-search absolute left-3 top-2.5 text-gray-500"></i>
+                        <input type="text" placeholder="Search by name, email, or user ID..." class="w-full bg-gaming-dark border border-gray-700 rounded py-2 pl-10 pr-4 focus:outline-none focus:border-gaming-primary text-sm">
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-gray-800 text-gray-400">
+                            <tr>
+                                <th class="px-4 py-3">User</th>
+                                <th class="px-4 py-3">Registration Date</th>
+                                <th class="px-4 py-3">Total Spent</th>
+                                <th class="px-4 py-3">Wallet Balance</th>
+                                <th class="px-4 py-3">Status</th>
+                                <th class="px-4 py-3 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-800">
+                            <tr class="hover:bg-gray-800 transition">
+                                <td class="px-4 py-3">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-8 h-8 rounded-full bg-gaming-primary flex items-center justify-center font-bold text-xs">JD</div>
+                                        <div>
+                                            <div class="font-bold text-white">John Doe</div>
+                                            <div class="text-xs text-gray-500">john@example.com</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-4 py-3 text-gray-400">Jan 12, 2026</td>
+                                <td class="px-4 py-3 font-bold text-white">RM 1,250.00</td>
+                                <td class="px-4 py-3 text-gaming-neon">RM 150.00</td>
+                                <td class="px-4 py-3"><span class="bg-green-900 text-green-300 px-2 py-1 rounded text-xs font-bold">Active</span></td>
+                                <td class="px-4 py-3 text-right">
+                                    <button class="text-gray-400 hover:text-white p-2" title="Edit Wallet"><i class="fa-solid fa-wallet"></i></button>
+                                    <button class="text-gray-400 hover:text-red-500 p-2" title="Ban User"><i class="fa-solid fa-ban"></i></button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-800 transition">
+                                <td class="px-4 py-3">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-8 h-8 rounded-full bg-pink-600 flex items-center justify-center font-bold text-xs">AS</div>
+                                        <div>
+                                            <div class="font-bold text-white">Alex Smith</div>
+                                            <div class="text-xs text-gray-500">alex.s@gmail.com</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-4 py-3 text-gray-400">Mar 05, 2026</td>
+                                <td class="px-4 py-3 font-bold text-white">RM 45.00</td>
+                                <td class="px-4 py-3 text-gaming-neon">RM 0.00</td>
+                                <td class="px-4 py-3"><span class="bg-green-900 text-green-300 px-2 py-1 rounded text-xs font-bold">Active</span></td>
+                                <td class="px-4 py-3 text-right">
+                                    <button class="text-gray-400 hover:text-white p-2"><i class="fa-solid fa-wallet"></i></button>
+                                    <button class="text-gray-400 hover:text-red-500 p-2"><i class="fa-solid fa-ban"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

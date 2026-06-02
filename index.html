@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusTopUp | Premium Game Top-Ups & Gift Cards</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        gaming: { dark: '#0f172a', card: '#1e293b', neon: '#10b981', hover: '#34d399' }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom scrollbar for a gaming feel */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #10b981; }
+    </style>
+</head>
+<body class="bg-gaming-dark text-white font-sans antialiased selection:bg-gaming-neon selection:text-white flex flex-col min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="bg-gaming-card border-b border-gray-800 sticky top-0 z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-gamepad text-gaming-neon text-2xl"></i>
+                    <a href="index.html" class="font-bold text-xl tracking-wider">NEXUS<span class="text-gaming-neon">TOPUP</span></a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-6">
+                        <a href="index.html" class="text-gaming-neon font-bold text-sm transition">Home</a>
+                        <a href="products.html" class="text-gray-300 hover:text-white text-sm font-medium transition">All Games</a>
+                        <a href="#" class="text-gray-300 hover:text-white text-sm font-medium transition">Promotions <span class="bg-red-500 text-white text-[10px] px-1 rounded ml-1 animate-pulse">HOT</span></a>
+                        <a href="order-status.html" class="text-gray-300 hover:text-white text-sm font-medium transition">Track Order</a>
+                    </div>
+                </div>
+                
+                <!-- Login/Register -->
+                <div class="hidden md:flex items-center gap-4">
+                    <a href="login.html" class="text-gray-300 hover:text-white text-sm font-medium transition">Log in</a>
+                    <a href="register.html" class="bg-gaming-neon hover:bg-gaming-hover text-gaming-dark px-4 py-2 rounded text-sm font-bold shadow-[0_0_10px_rgba(16,185,129,0.3)] transition-all">Sign Up</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button class="text-gray-300 hover:text-white focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative bg-gaming-dark overflow-hidden py-20 border-b border-gray-800">
+        <!-- Background Gradient Glows -->
+        <div class="absolute top-[-10%] left-[-10%] w-96 h-96 bg-gaming-neon rounded-full blur-[120px] opacity-20 pointer-events-none"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-96 h-96 bg-blue-600 rounded-full blur-[120px] opacity-20 pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center flex flex-col items-center">
+            <span class="bg-gaming-card border border-gray-700 text-gray-300 text-xs font-bold px-3 py-1 rounded-full mb-6 inline-block">
+                <i class="fa-solid fa-bolt text-gaming-neon mr-1"></i> Instant Delivery 24/7
+            </span>
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
+                Level Up Your Game with <br> <span class="text-transparent bg-clip-text bg-gradient-to-r from-gaming-neon to-blue-500">Instant Top-Ups</span>
+            </h1>
+            <p class="mt-2 text-lg text-gray-400 max-w-2xl mx-auto mb-8">
+                The fastest and most secure way to buy Valorant Points, Mobile Legends Diamonds, PUBG UC, and more. No registration required!
+            </p>
+            
+            <!-- Search Bar -->
+            <div class="flex w-full max-w-xl mx-auto shadow-2xl">
+                <div class="relative flex-grow">
+                    <i class="fa-solid fa-search absolute left-4 top-4 text-gray-500"></i>
+                    <input type="text" placeholder="Search for a game (e.g. Valorant, MLBB)..." class="w-full bg-gaming-card border border-gray-700 rounded-l-lg py-4 pl-12 pr-4 focus:outline-none focus:border-gaming-neon text-white transition">
+                </div>
+                <button class="bg-gaming-neon text-gaming-dark px-8 py-4 rounded-r-lg font-bold hover:bg-gaming-hover transition-colors">Search</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Popular Games Section -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 w-full">
+        <div class="flex justify-between items-end mb-8">
+            <h2 class="text-2xl font-bold border-l-4 border-gaming-neon pl-3">Trending Games</h2>
+            <a href="products.html" class="text-sm text-gaming-neon hover:underline font-medium">View All <i class="fa-solid fa-arrow-right ml-1"></i></a>
+        </div>
+        
+        <!-- Game Grid -->
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 sm:gap-6">
+            
+            <!-- MLBB Card -->
+            <a href="products.html" class="group relative bg-gaming-card rounded-xl overflow-hidden shadow-lg border border-gray-800 hover:border-gaming-neon hover:shadow-[0_0_20px_rgba(16,185,129,0.2)] transition-all duration-300 transform hover:-translate-y-1 block">
+                <img src="https://via.placeholder.com/200/0f172a/10b981?text=MLBB" alt="Mobile Legends" class="w-full h-40 object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+                <div class="p-4">
+                    <h3 class="font-bold text-sm sm:text-base truncate">Mobile Legends</h3>
+                    <p class="text-xs text-gray-400">Moonton</p>
+                </div>
+            </a>
+
+            <!-- Valorant Card -->
+            <a href="products.html" class="group relative bg-gaming-card rounded-xl overflow-hidden shadow-lg border border-gray-800 hover:border-red-500 hover:shadow-[0_0_20px_rgba(239,68,68,0.2)] transition-all duration-300 transform hover:-translate-y-1 block">
+                <img src="https://via.placeholder.com/200/0f172a/ef4444?text=VALORANT" alt="Valorant" class="w-full h-40 object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+                <div class="p-4">
+                    <h3 class="font-bold text-sm sm:text-base truncate">Valorant</h3>
+                    <p class="text-xs text-gray-400">Riot Games</p>
+                </div>
+            </a>
+
+            <!-- PUBG Card -->
+            <a href="products.html" class="group relative bg-gaming-card rounded-xl overflow-hidden shadow-lg border border-gray-800 hover:border-yellow-500 hover:shadow-[0_0_20px_rgba(245,158,11,0.2)] transition-all duration-300 transform hover:-translate-y-1 block">
+                <img src="https://via.placeholder.com/200/0f172a/f59e0b?text=PUBG" alt="PUBG Mobile" class="w-full h-40 object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+                <div class="p-4">
+                    <h3 class="font-bold text-sm sm:text-base truncate">PUBG Mobile</h3>
+                    <p class="text-xs text-gray-400">Tencent</p>
+                </div>
+            </a>
+
+            <!-- Free Fire Card -->
+            <a href="products.html" class="group relative bg-gaming-card rounded-xl overflow-hidden shadow-lg border border-gray-800 hover:border-pink-500 hover:shadow-[0_0_20px_rgba(236,72,153,0.2)] transition-all duration-300 transform hover:-translate-y-1 block">
+                <img src="https://via.placeholder.com/200/0f172a/ec4899?text=FREE+FIRE" alt="Free Fire" class="w-full h-40 object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+                <div class="p-4">
+                    <h3 class="font-bold text-sm sm:text-base truncate">Free Fire</h3>
+                    <p class="text-xs text-gray-400">Garena</p>
+                </div>
+            </a>
+
+            <!-- Steam Card -->
+            <a href="products.html" class="group relative bg-gaming-card rounded-xl overflow-hidden shadow-lg border border-gray-800 hover:border-blue-500 hover:shadow-[0_0_20px_rgba(59,130,246,0.2)] transition-all duration-300 transform hover:-translate-y-1 block">
+                <img src="https://via.placeholder.com/200/0f172a/3b82f6?text=STEAM" alt="Steam Wallet" class="w-full h-40 object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+                <div class="p-4">
+                    <h3 class="font-bold text-sm sm:text-base truncate">Steam Wallet</h3>
+                    <p class="text-xs text-gray-400">Valve</p>
+                </div>
+            </a>
+
+            <!-- Roblox Card -->
+            <a href="products.html" class="group relative bg-gaming-card rounded-xl overflow-hidden shadow-lg border border-gray-800 hover:border-purple-500 hover:shadow-[0_0_20px_rgba(168,85,247,0.2)] transition-all duration-300 transform hover:-translate-y-1 block">
+                <img src="https://via.placeholder.com/200/0f172a/a855f7?text=ROBLOX" alt="Roblox" class="w-full h-40 object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+                <div class="p-4">
+                    <h3 class="font-bold text-sm sm:text-base truncate">Roblox</h3>
+                    <p class="text-xs text-gray-400">Roblox Corp</p>
+                </div>
+            </a>
+        </div>
+    </main>
+
+    <!-- Features / Trust Section -->
+    <section class="bg-gaming-card border-y border-gray-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+            <div class="p-4">
+                <i class="fa-solid fa-bolt text-4xl text-gaming-neon mb-4"></i>
+                <h3 class="text-xl font-bold mb-2">Instant Delivery</h3>
+                <p class="text-gray-400 text-sm">Your items are added to your game account instantly after successful payment.</p>
+            </div>
+            <div class="p-4">
+                <i class="fa-solid fa-shield-halved text-4xl text-blue-500 mb-4"></i>
+                <h3 class="text-xl font-bold mb-2">Secure Payments</h3>
+                <p class="text-gray-400 text-sm">100% secure transactions with encrypted payment gateways.</p>
+            </div>
+            <div class="p-4">
+                <i class="fa-solid fa-headset text-4xl text-pink-500 mb-4"></i>
+                <h3 class="text-xl font-bold mb-2">24/7 Support</h3>
+                <p class="text-gray-400 text-sm">Our dedicated support team is available around the clock to help you.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Methods Banner -->
+    <section class="py-12 bg-gaming-dark">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-gray-400 text-sm font-bold uppercase tracking-widest mb-6">Supported Payment Methods</p>
+            <div class="flex flex-wrap justify-center gap-8 opacity-70">
+                <!-- Using FontAwesome to represent logos in the prototype -->
+                <div class="flex items-center gap-2 text-xl font-bold"><i class="fa-solid fa-qrcode text-pink-500"></i> DuitNow</div>
+                <div class="flex items-center gap-2 text-xl font-bold"><i class="fa-solid fa-wallet text-blue-500"></i> TNG eWallet</div>
+                <div class="flex items-center gap-2 text-xl font-bold"><i class="fa-solid fa-mobile-screen text-green-500"></i> GrabPay</div>
+                <div class="flex items-center gap-2 text-xl font-bold"><i class="fa-brands fa-cc-visa text-gray-300"></i> VISA</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gaming-card border-t border-gray-800 pt-16 pb-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                
+                <!-- Brand Info -->
+                <div class="md:col-span-1">
+                    <div class="flex items-center gap-2 mb-4">
+                        <i class="fa-solid fa-gamepad text-gaming-neon text-2xl"></i>
+                        <span class="font-bold text-xl tracking-wider">NEXUS<span class="text-gaming-neon">TOPUP</span></span>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-6">The ultimate digital destination for gamers in Southeast Asia. Fast, secure, and reliable.</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:text-white hover:bg-blue-600 transition"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:text-white hover:bg-pink-600 transition"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:text-white hover:bg-[#5865F2] transition"><i class="fa-brands fa-discord"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-bold mb-4 text-white">Quick Links</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="index.html" class="hover:text-gaming-neon transition">Home</a></li>
+                        <li><a href="products.html" class="hover:text-gaming-neon transition">All Games</a></li>
+                        <li><a href="#" class="hover:text-gaming-neon transition">Promotions</a></li>
+                        <li><a href="order-status.html" class="hover:text-gaming-neon transition">Track Order</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div>
+                    <h4 class="font-bold mb-4 text-white">Support</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="faq.html" class="hover:text-gaming-neon transition">FAQ & Help Center</a></li>
+                        <li><a href="contact.html" class="hover:text-gaming-neon transition">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-gaming-neon transition">Refund Policy</a></li>
+                        <li><a href="#" class="hover:text-gaming-neon transition">Terms of Service</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="font-bold mb-4 text-white">Contact Us</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-envelope mt-1 text-gaming-neon"></i>
+                            <span>support@nexustopup.com</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-brands fa-whatsapp mt-1 text-gaming-neon"></i>
+                            <span>+60 12-345 6789 (Chat Only)</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-clock mt-1 text-gaming-neon"></i>
+                            <span>Support: 24/7 Available</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center text-xs text-gray-500">
+                <p>&copy; 2026 NexusTopUp. All rights reserved. Trademarks and brands are the property of their respective owners.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

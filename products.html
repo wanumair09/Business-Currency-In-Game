@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valorant Top-Up | NexusTopUp</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { darkMode: 'class', theme: { extend: { colors: { gaming: { dark: '#0f172a', card: '#1e293b', neon: '#10b981', hover: '#34d399' } } } } }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gaming-dark text-white font-sans antialiased">
+
+    <!-- Navbar -->
+    <nav class="bg-gaming-card border-b border-gray-800 p-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="font-bold text-xl tracking-wider"><i class="fa-solid fa-gamepad text-gaming-neon mr-2"></i>NEXUS<span class="text-gaming-neon">TOPUP</span></a>
+        </div>
+    </nav>
+
+    <!-- Game Banner -->
+    <div class="w-full h-48 bg-gradient-to-r from-red-600 to-gray-900 relative">
+        <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center px-8 max-w-7xl mx-auto">
+            <img src="https://via.placeholder.com/100/ef4444/ffffff?text=VAL" alt="Valorant" class="w-24 h-24 rounded-lg border-2 border-gaming-neon">
+            <div class="ml-6">
+                <h1 class="text-3xl font-bold">Valorant</h1>
+                <p class="text-gray-300">Riot Games • Instant Delivery</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- Left Column: Inputs & Packages -->
+        <div class="lg:col-span-2 space-y-6">
+            
+            <!-- Step 1: Player ID -->
+            <section class="bg-gaming-card p-6 rounded-xl border border-gray-800 shadow-lg">
+                <h2 class="text-xl font-bold mb-4 border-l-4 border-gaming-neon pl-3"><span class="text-gaming-neon mr-2">1</span> Enter Account Details</h2>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm text-gray-400 mb-1">Riot ID</label>
+                        <!-- ADDED ID HERE -->
+                        <input type="text" id="player-id" placeholder="e.g. PlayerOne" class="w-full bg-gaming-dark border border-gray-700 rounded p-3 focus:outline-none focus:border-gaming-neon">
+                    </div>
+                    <div>
+                        <label class="block text-sm text-gray-400 mb-1">Tagline</label>
+                        <input type="text" placeholder="e.g. #1234" class="w-full bg-gaming-dark border border-gray-700 rounded p-3 focus:outline-none focus:border-gaming-neon">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 2: Select Package -->
+            <section class="bg-gaming-card p-6 rounded-xl border border-gray-800 shadow-lg">
+                <h2 class="text-xl font-bold mb-4 border-l-4 border-gaming-neon pl-3"><span class="text-gaming-neon mr-2">2</span> Select Recharge Amount</h2>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-4" id="package-container">
+                    
+                    <!-- Added 'package-card' class to these items so JS can find them easily -->
+                    <div class="package-card border-2 border-gaming-neon bg-gaming-dark rounded-lg p-4 cursor-pointer relative">
+                        <div class="absolute top-0 right-0 bg-gaming-neon text-gaming-dark text-xs font-bold px-2 py-1 rounded-bl-lg">Popular</div>
+                        <h3 class="font-bold text-lg text-gaming-neon">1050 VP</h3>
+                        <p class="text-gray-400 text-sm mt-1">RM 39.90</p>
+                    </div>
+                    
+                    <div class="package-card border border-gray-700 hover:border-gaming-hover bg-gaming-dark rounded-lg p-4 cursor-pointer">
+                        <h3 class="font-bold text-lg">2050 VP</h3>
+                        <p class="text-gray-400 text-sm mt-1">RM 79.90</p>
+                    </div>
+                    
+                    <div class="package-card border border-gray-700 hover:border-gaming-hover bg-gaming-dark rounded-lg p-4 cursor-pointer">
+                        <h3 class="font-bold text-lg">3650 VP</h3>
+                        <p class="text-gray-400 text-sm mt-1">RM 139.90</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Right Column: Checkout Summary -->
+        <div class="lg:col-span-1">
+            <section class="bg-gaming-card p-6 rounded-xl border border-gray-800 shadow-lg sticky top-24">
+                <h2 class="text-xl font-bold mb-4">Summary</h2>
+                <div class="space-y-3 text-sm text-gray-300 mb-6">
+                    <div class="flex justify-between"><span class="font-medium">Game:</span> <span>Valorant</span></div>
+                    <!-- ADDED IDs HERE -->
+                    <div class="flex justify-between"><span class="font-medium">Item:</span> <span id="summary-item" class="text-white">1050 VP</span></div>
+                    <div class="flex justify-between"><span class="font-medium">Price:</span> <span id="summary-price" class="text-white">RM 39.90</span></div>
+                </div>
+                <hr class="border-gray-700 mb-6">
+                <div class="flex justify-between items-center mb-6">
+                    <span class="text-lg font-bold">Total:</span>
+                    <!-- ADDED ID HERE -->
+                    <span id="summary-total" class="text-2xl font-bold text-gaming-neon">RM 39.90</span>
+                </div>
+                <!-- ADDED ID HERE -->
+                <button id="buy-button" class="block w-full bg-gaming-neon text-gaming-dark text-center py-3 rounded font-bold hover:bg-gaming-hover transition">Buy Now</button>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- LOAD THE SCRIPT -->
+    <script src="assets/js/products.js"></script>
+</body>
+</html>

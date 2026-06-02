@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Analytics | NexusTopUp Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { darkMode: 'class', theme: { extend: { colors: { gaming: { dark: '#0f172a', card: '#1e293b', neon: '#10b981', primary: '#3b82f6' } } } } }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js for Analytics Graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gaming-dark text-white font-sans antialiased flex h-screen overflow-hidden">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-gaming-card border-r border-gray-800 flex flex-col hidden md:flex">
+        <div class="h-16 flex items-center px-6 border-b border-gray-800">
+            <span class="font-bold text-xl tracking-wider text-gaming-primary"><i class="fa-solid fa-shield-halved mr-2"></i>ADMIN<span class="text-white">PANEL</span></span>
+        </div>
+        <nav class="flex-grow p-4 space-y-2 overflow-y-auto">
+            <a href="dashboard.html" class="block text-gray-400 hover:bg-gray-800 hover:text-white px-4 py-2 rounded-lg transition"><i class="fa-solid fa-chart-line w-6"></i> Overview</a>
+            <a href="orders.html" class="block text-gray-400 hover:bg-gray-800 hover:text-white px-4 py-2 rounded-lg transition"><i class="fa-solid fa-cart-shopping w-6"></i> Orders</a>
+            <a href="products.html" class="block text-gray-400 hover:bg-gray-800 hover:text-white px-4 py-2 rounded-lg transition"><i class="fa-solid fa-box-open w-6"></i> Products</a>
+            <a href="users.html" class="block text-gray-400 hover:bg-gray-800 hover:text-white px-4 py-2 rounded-lg transition"><i class="fa-solid fa-users w-6"></i> Users</a>
+            <a href="payments.html" class="block text-gray-400 hover:bg-gray-800 hover:text-white px-4 py-2 rounded-lg transition"><i class="fa-solid fa-qrcode w-6"></i> Payments</a>
+            <a href="analytics.html" class="block bg-gaming-primary bg-opacity-10 text-gaming-primary font-bold px-4 py-2 rounded-lg"><i class="fa-solid fa-chart-pie w-6"></i> Analytics</a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-grow flex flex-col h-screen overflow-y-auto">
+        <header class="h-16 bg-gaming-card border-b border-gray-800 flex items-center justify-between px-6 sticky top-0 z-10">
+            <h1 class="text-xl font-bold">Sales & Analytics</h1>
+            <select class="bg-gaming-dark border border-gray-700 rounded px-4 py-2 text-sm focus:outline-none focus:border-gaming-primary">
+                <option>Last 7 Days</option>
+                <option>This Month</option>
+                <option>This Year</option>
+            </select>
+        </header>
+
+        <div class="p-6 space-y-6">
+            
+            <!-- Revenue Chart -->
+            <div class="bg-gaming-card p-6 rounded-xl border border-gray-800 shadow-lg">
+                <h2 class="text-lg font-bold mb-4 border-l-4 border-gaming-primary pl-3">Revenue Overview</h2>
+                <div class="relative h-72 w-full">
+                    <canvas id="revenueChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Two Column Charts -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Top Selling Games -->
+                <div class="bg-gaming-card p-6 rounded-xl border border-gray-800 shadow-lg">
+                    <h2 class="text-lg font-bold mb-4 border-l-4 border-gaming-neon pl-3">Sales by Game</h2>
+                    <div class="relative h-64 w-full flex justify-center">
+                        <canvas id="gameChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="bg-gaming-card p-6 rounded-xl border border-gray-800 shadow-lg space-y-4">
+                    <h2 class="text-lg font-bold mb-4 border-l-4 border-purple-500 pl-3">Performance Metrics</h2>
+                    
+                    <div class="flex justify-between items-center p-3 bg-gaming-dark rounded border border-gray-700">
+                        <span class="text-gray-400">Average Order Value (AOV)</span>
+                        <span class="font-bold text-white">RM 42.50</span>
+                    </div>
+                    <div class="flex justify-between items-center p-3 bg-gaming-dark rounded border border-gray-700">
+                        <span class="text-gray-400">Conversion Rate</span>
+                        <span class="font-bold text-white">8.4%</span>
+                    </div>
+                    <div class="flex justify-between items-center p-3 bg-gaming-dark rounded border border-gray-700">
+                        <span class="text-gray-400">Most Popular Payment</span>
+                        <span class="font-bold text-gaming-neon">DuitNow QR (62%)</span>
+                    </div>
+                    <div class="flex justify-between items-center p-3 bg-gaming-dark rounded border border-gray-700">
+                        <span class="text-gray-400">New vs Returning Users</span>
+                        <span class="font-bold text-white">35% / 65%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Chart.js Configuration -->
+    <script>
+        // Revenue Line Chart
+        const revCtx = document.getElementById('revenueChart').getContext('2d');
+        new Chart(revCtx, {
+            type: 'line',
+            data: {
+                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                datasets: [{
+                    label: 'Revenue (RM)',
+                    data: [3200, 4100, 3800, 5200, 4800, 7100, 6800],
+                    borderColor: '#3b82f6',
+                    backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                    borderWidth: 2,
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, grid: { color: '#1e293b' } }, x: { grid: { color: '#1e293b' } } } }
+        });
+
+        // Game Sales Doughnut Chart
+        const gameCtx = document.getElementById('gameChart').getContext('2d');
+        new Chart(gameCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Mobile Legends', 'Valorant', 'PUBG Mobile', 'Free Fire', 'Others'],
+                datasets: [{
+                    data: [45, 25, 15, 10, 5],
+                    backgroundColor: ['#10b981', '#ef4444', '#f59e0b', '#ec4899', '#64748b'],
+                    borderWidth: 0
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'right', labels: { color: '#94a3b8' } } }, cutout: '70%' }
+        });
+    </script>
+</body>
+</html>

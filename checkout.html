@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | NexusTopUp</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { darkMode: 'class', theme: { extend: { colors: { gaming: { dark: '#0f172a', card: '#1e293b', neon: '#10b981', hover: '#34d399' } } } } }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gaming-dark text-white font-sans antialiased">
+
+    <nav class="bg-gaming-card border-b border-gray-800 p-4">
+        <div class="max-w-7xl mx-auto"><a href="index.html" class="font-bold text-xl"><i class="fa-solid fa-gamepad text-gaming-neon mr-2"></i>NEXUS<span class="text-gaming-neon">TOPUP</span></a></div>
+    </nav>
+
+    <main class="max-w-3xl mx-auto px-4 py-12">
+        <h1 class="text-3xl font-bold mb-8 text-center">Secure Checkout</h1>
+
+        <div class="bg-gaming-card p-6 rounded-xl border border-gray-800 shadow-lg mb-6">
+            <h2 class="text-xl font-bold mb-4 border-l-4 border-gaming-neon pl-3">Order Details</h2>
+            <div class="bg-gaming-dark p-4 rounded flex justify-between items-center border border-gray-700">
+                <div class="flex items-center gap-4">
+                    <img src="https://via.placeholder.com/50/ef4444/ffffff?text=VAL" class="rounded">
+                    <div>
+                        <!-- ADDED IDs HERE -->
+                        <h3 id="checkout-item-title" class="font-bold">Valorant - 1050 VP</h3>
+                        <p id="checkout-player-id" class="text-sm text-gray-400">ID: PlayerOne#1234</p>
+                    </div>
+                </div>
+                <!-- ADDED ID HERE -->
+                <div id="checkout-price" class="text-xl font-bold text-gaming-neon">RM 39.90</div>
+            </div>
+        </div>
+
+        <div class="bg-gaming-card p-6 rounded-xl border border-gray-800 shadow-lg mb-6">
+            <h2 class="text-xl font-bold mb-4 border-l-4 border-gaming-neon pl-3">Select Payment Method</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                
+                <!-- Added 'payment-method' class to all these boxes -->
+                <div class="payment-method border-2 border-gaming-neon bg-gaming-dark rounded-lg p-4 flex flex-col items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-qrcode text-3xl mb-2 text-pink-500"></i>
+                    <span class="font-bold text-sm">DuitNow QR</span>
+                </div>
+                
+                <div class="payment-method border border-gray-700 hover:border-gaming-hover bg-gaming-dark rounded-lg p-4 flex flex-col items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-wallet text-3xl mb-2 text-blue-500"></i>
+                    <span class="font-bold text-sm">TNG eWallet</span>
+                </div>
+                
+                <div class="payment-method border border-gray-700 hover:border-gaming-hover bg-gaming-dark rounded-lg p-4 flex flex-col items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-mobile-screen text-3xl mb-2 text-green-500"></i>
+                    <span class="font-bold text-sm">GrabPay</span>
+                </div>
+                
+                <div class="payment-method border border-gray-700 hover:border-gaming-hover bg-gaming-dark rounded-lg p-4 flex flex-col items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-building-columns text-3xl mb-2 text-gray-400"></i>
+                    <span class="font-bold text-sm">FPX Banking</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ADDED ID HERE -->
+        <button id="pay-button" class="block w-full bg-gaming-neon text-gaming-dark text-center py-4 rounded-lg font-bold text-lg hover:bg-gaming-hover transition shadow-[0_0_15px_rgba(16,185,129,0.5)]">Pay RM 39.90 Securely</button>
+    </main>
+
+    <!-- LOAD THE SCRIPT -->
+    <script src="assets/js/checkout.js"></script>
+</body>
+</html>

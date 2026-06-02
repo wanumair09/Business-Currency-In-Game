@@ -1,0 +1,74 @@
+/* ==========================================================================
+   Base Styles & Overrides
+   ========================================================================== */
+
+:root {
+    --gaming-dark: #0f172a;
+    --gaming-card: #1e293b;
+    --gaming-neon: #10b981;
+    --gaming-hover: #34d399;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    background-color: var(--gaming-dark);
+    color: #ffffff;
+    overflow-x: hidden; /* Prevent horizontal scrolling */
+}
+
+/* ==========================================================================
+   Custom Scrollbar
+   ========================================================================== */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--gaming-dark);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--gaming-card);
+    border-radius: 4px;
+    border: 1px solid #334155;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--gaming-neon);
+}
+
+/* ==========================================================================
+   Custom Input Autofill Reset (Dark Mode Fix)
+   ========================================================================== */
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus, 
+input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 30px var(--gaming-dark) inset !important;
+    -webkit-text-fill-color: white !important;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+/* ==========================================================================
+   Glow Utilities
+   ========================================================================== */
+
+.glow-neon {
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+}
+
+.glow-neon-hover:hover {
+    box-shadow: 0 0 25px rgba(16, 185, 129, 0.6);
+}
+
+.text-glow {
+    text-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+}

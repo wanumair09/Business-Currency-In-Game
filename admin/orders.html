@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Orders | NexusTopUp Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { darkMode: 'class', theme: { extend: { colors: { gaming: { dark: '#0f172a', card: '#1e293b', neon: '#10b981', primary: '#3b82f6' } } } } }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gaming-dark text-white font-sans antialiased flex h-screen overflow-hidden">
+
+    <aside class="w-64 bg-gaming-card border-r border-gray-800 flex flex-col hidden md:flex">
+        <div class="h-16 flex items-center px-6 border-b border-gray-800">
+            <span class="font-bold text-xl tracking-wider text-gaming-primary"><i class="fa-solid fa-shield-halved mr-2"></i>ADMIN<span class="text-white">PANEL</span></span>
+        </div>
+        <nav class="flex-grow p-4 space-y-2 overflow-y-auto">
+            <a href="dashboard.html" class="block text-gray-400 hover:bg-gray-800 hover:text-white px-4 py-2 rounded-lg transition"><i class="fa-solid fa-chart-line w-6"></i> Overview</a>
+            <a href="orders.html" class="block bg-gaming-primary bg-opacity-10 text-gaming-primary font-bold px-4 py-2 rounded-lg"><i class="fa-solid fa-cart-shopping w-6"></i> Orders</a>
+            <a href="products.html" class="block text-gray-400 hover:bg-gray-800 hover:text-white px-4 py-2 rounded-lg transition"><i class="fa-solid fa-box-open w-6"></i> Products</a>
+            <a href="users.html" class="block text-gray-400 hover:bg-gray-800 hover:text-white px-4 py-2 rounded-lg transition"><i class="fa-solid fa-users w-6"></i> Users</a>
+            <a href="payments.html" class="block text-gray-400 hover:bg-gray-800 hover:text-white px-4 py-2 rounded-lg transition"><i class="fa-solid fa-qrcode w-6"></i> Payments</a>
+        </nav>
+    </aside>
+
+    <main class="flex-grow flex flex-col h-screen overflow-y-auto">
+        <header class="h-16 bg-gaming-card border-b border-gray-800 flex items-center justify-between px-6 sticky top-0 z-10">
+            <h1 class="text-xl font-bold">Order Fulfillment</h1>
+            <button class="bg-gray-800 hover:bg-gray-700 text-white px-4 py-2 rounded text-sm font-bold transition border border-gray-700">
+                <i class="fa-solid fa-download mr-1"></i> Export CSV
+            </button>
+        </header>
+
+        <div class="p-6">
+            <div class="bg-gaming-card p-4 rounded-xl border border-gray-800 shadow-lg mb-6 flex flex-wrap gap-4 items-center justify-between">
+                <div class="flex gap-4 flex-grow">
+                    <div class="relative w-full max-w-xs">
+                        <i class="fa-solid fa-search absolute left-3 top-2.5 text-gray-500"></i>
+                        <input type="text" placeholder="Search TXN ID or Player ID..." class="w-full bg-gaming-dark border border-gray-700 rounded py-2 pl-10 pr-4 focus:outline-none focus:border-gaming-primary text-sm">
+                    </div>
+                    <select class="bg-gaming-dark border border-gray-700 rounded px-4 py-2 text-sm focus:outline-none focus:border-gaming-primary">
+                        <option>Status: All</option>
+                        <option>Status: Pending</option>
+                        <option>Status: Processing</option>
+                        <option>Status: Completed</option>
+                        <option>Status: Failed</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="bg-gaming-card rounded-xl border border-gray-800 shadow-lg overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm whitespace-nowrap">
+                        <thead class="bg-gray-800 text-gray-400">
+                            <tr>
+                                <th class="px-4 py-3">Date / Time</th>
+                                <th class="px-4 py-3">Order ID</th>
+                                <th class="px-4 py-3">Game / Item</th>
+                                <th class="px-4 py-3">Player ID</th>
+                                <th class="px-4 py-3">Total</th>
+                                <th class="px-4 py-3">Status</th>
+                                <th class="px-4 py-3 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-800">
+                            <tr class="hover:bg-gray-800 transition">
+                                <td class="px-4 py-3 text-gray-400">Oct 24, 14:32</td>
+                                <td class="px-4 py-3 font-mono font-bold text-white">TXN-8829A</td>
+                                <td class="px-4 py-3">PUBG - 600 UC</td>
+                                <td class="px-4 py-3 font-mono text-xs">5123456789</td>
+                                <td class="px-4 py-3 font-bold text-gaming-neon">RM 40.00</td>
+                                <td class="px-4 py-3"><span class="bg-yellow-900 text-yellow-300 px-2 py-1 rounded text-xs font-bold">Processing</span></td>
+                                <td class="px-4 py-3 text-right space-x-2">
+                                    <button class="bg-gaming-primary hover:bg-blue-600 text-white px-3 py-1 rounded text-xs transition">Force API</button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-800 transition">
+                                <td class="px-4 py-3 text-gray-400">Oct 24, 14:30</td>
+                                <td class="px-4 py-3 font-mono font-bold text-white">TXN-7192C</td>
+                                <td class="px-4 py-3">Valorant - 1050 VP</td>
+                                <td class="px-4 py-3 font-mono text-xs">Jett#NA1</td>
+                                <td class="px-4 py-3 font-bold text-gaming-neon">RM 39.90</td>
+                                <td class="px-4 py-3

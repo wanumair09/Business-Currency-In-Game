@@ -1,0 +1,42 @@
+/* ==========================================================================
+   Responsive Overrides
+   ========================================================================== */
+
+/* Mobile Phones (Portrait) */
+@media (max-width: 639px) {
+    /* Ensure tables don't break layout on tiny screens */
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    /* Make hero banners slightly shorter on mobile */
+    .hero-banner-mobile {
+        height: 200px !important;
+    }
+
+    /* Increase touch targets for mobile users */
+    button, 
+    input[type="submit"], 
+    .touch-target {
+        min-height: 44px;
+    }
+}
+
+/* Tablets (Portrait and Landscape) */
+@media (min-width: 640px) and (max-width: 1023px) {
+    /* Adjust grid gaps for medium screens */
+    .tablet-grid-adjust {
+        gap: 1rem !important;
+    }
+}
+
+/* Hide specific decorative glowing elements on mobile to save performance/battery */
+@media (max-width: 768px) {
+    .hide-glow-mobile {
+        box-shadow: none !important;
+        animation: none !important;
+        filter: none !important;
+    }
+}

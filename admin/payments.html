@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Logs | NexusTopUp Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { darkMode: 'class', theme: { extend: { colors: { gaming: { dark: '#0f172a', card: '#1e293b', neon: '#10b981', primary: '#3b82f6' } } } } }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gaming-dark text-white font-sans antialiased flex h-screen overflow-hidden">
+
+    <aside class="w-64 bg-gaming-card border-r border-gray-800 flex flex-col hidden md:flex">
+        <div class="h-16 flex items-center px-6 border-b border-gray-800">
+            <span class="font-bold text-xl tracking-wider text-gaming-primary"><i class="fa-solid fa-shield-halved mr-2"></i>ADMIN<span class="text-white">PANEL</span></span>
+        </div>
+        <nav class="flex-grow p-4 space-y-2 overflow-y-auto">
+            <a href="dashboard.html" class="block text-gray-400 hover:bg-gray-800 hover:text-white px-4 py-2 rounded-lg transition"><i class="fa-solid fa-chart-line w-6"></i> Overview</a>
+            <a href="orders.html" class="block text-gray-400 hover:bg-gray-800 hover:text-white px-4 py-2 rounded-lg transition"><i class="fa-solid fa-cart-shopping w-6"></i> Orders</a>
+            <a href="products.html" class="block text-gray-400 hover:bg-gray-800 hover:text-white px-4 py-2 rounded-lg transition"><i class="fa-solid fa-box-open w-6"></i> Products</a>
+            <a href="users.html" class="block text-gray-400 hover:bg-gray-800 hover:text-white px-4 py-2 rounded-lg transition"><i class="fa-solid fa-users w-6"></i> Users</a>
+            <a href="payments.html" class="block bg-gaming-primary bg-opacity-10 text-gaming-primary font-bold px-4 py-2 rounded-lg"><i class="fa-solid fa-qrcode w-6"></i> Payments</a>
+        </nav>
+    </aside>
+
+    <main class="flex-grow flex flex-col h-screen overflow-y-auto">
+        <header class="h-16 bg-gaming-card border-b border-gray-800 flex items-center justify-between px-6 sticky top-0 z-10">
+            <h1 class="text-xl font-bold">Payment Gateway Logs</h1>
+            <div class="text-sm text-gray-400"><i class="fa-solid fa-circle text-[8px] text-gaming-neon inline-block align-middle mr-1"></i> Gateway Status: Online</div>
+        </header>
+
+        <div class="p-6">
+            <div class="bg-gaming-card rounded-xl border border-gray-800 shadow-lg overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-gray-800 text-gray-400">
+                            <tr>
+                                <th class="px-4 py-3">Gateway Ref</th>
+                                <th class="px-4 py-3">Method</th>
+                                <th class="px-4 py-3">Amount</th>
+                                <th class="px-4 py-3">Linked Order</th>
+                                <th class="px-4 py-3">Webhook Status</th>
+                                <th class="px-4 py-3 text-right">Manual Verification</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-800">
+                            <tr class="hover:bg-gray-800 transition">
+                                <td class="px-4 py-3 font-mono text-xs text-gray-400">GW-992184124</td>
+                                <td class="px-4 py-3"><span class="bg-pink-900 bg-opacity-30 text-pink-400 border border-pink-800 px-2 py-1 rounded text-xs font-bold"><i class="fa-solid fa-qrcode mr-1"></i> DuitNow</span></td>
+                                <td class="px-4 py-3 font-bold text-white">RM 39.90</td>
+                                <td class="px-4 py-3 font-mono text-gaming-primary hover:underline cursor-pointer">TXN-7192C</td>
+                                <td class="px-4 py-3"><span class="text-green-500 font-bold text-xs"><i class="fa-solid fa-check mr-1"></i> Received</span></td>
+                                <td class="px-4 py-3 text-right text-gray-500 text-xs">Automated</td>
+                            </tr>
+                            <tr class="hover:bg-gray-800 transition">
+                                <td class="px-4 py-3 font-mono text-xs text-gray-400">GW-992184125</td>
+                                <td class="px-4 py-3"><span class="bg-green-900 bg-opacity-30 text-green-400 border border-green-800 px-2 py-1 rounded text-xs font-bold"><i class="fa-solid fa-mobile-screen mr-1"></i> GrabPay</span></td>
+                                <td class="px-4 py-3 font-bold text-white">RM 15.00</td>
+                                <td class="px-4 py-3 font-mono text-gaming-primary hover:underline cursor-pointer">TXN-7193D</td>
+                                <td class="px-4 py-3"><span class="text-yellow-500 font-bold text-xs"><i class="fa-solid fa-clock mr-1"></i> Awaiting User</span></td>
+                                <td class="px-4 py-3 text-right">
+                                    <button class="bg-gaming-primary hover:bg-blue-600 text-white px-3 py-1 rounded text-xs transition border border-blue-600">Mark Paid</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
