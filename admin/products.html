@@ -3,153 +3,83 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Manage Products | NexusTopUp Admin</title>
+    <title>Manage Products | Nexus Admin</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
-        tailwind.config = { darkMode: 'class', theme: { extend: { colors: { gaming: { dark: '#0f172a', card: '#1e293b', neon: '#10b981', primary: '#3b82f6' } } } } }
+        tailwind.config = { darkMode: 'class', theme: { extend: { colors: { gaming: { dark: '#0f172a', card: '#1e293b', neon: '#10b981', hover: '#34d399', admin: '#8b5cf6' } } } } }
     </script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body class="bg-gaming-dark text-white font-sans antialiased flex h-screen overflow-hidden">
 
-    <!-- Sidebar (Same as dashboard) -->
     <aside class="w-64 bg-gaming-card border-r border-gray-800 flex flex-col hidden md:flex">
-        <div class="h-16 flex items-center px-6 border-b border-gray-800">
-            <span class="font-bold text-xl tracking-wider text-gaming-primary"><i class="fa-solid fa-shield-halved mr-2"></i>ADMIN<span class="text-white">PANEL</span></span>
+        <div class="p-6 border-b border-gray-800">
+            <a href="../index.html" class="font-bold text-xl tracking-wider flex items-center gap-2">
+                <i class="fa-solid fa-shield-halved text-gaming-admin"></i> NEXUS<span class="text-gaming-admin">ADMIN</span>
+            </a>
         </div>
-        <nav class="flex-grow p-4 space-y-2 overflow-y-auto">
-            <a href="dashboard.html" class="block text-gray-400 hover:bg-gray-800 hover:text-white px-4 py-2 rounded-lg transition"><i class="fa-solid fa-chart-line w-6"></i> Overview</a>
-            <a href="#" class="block text-gray-400 hover:bg-gray-800 hover:text-white px-4 py-2 rounded-lg transition"><i class="fa-solid fa-cart-shopping w-6"></i> Orders</a>
-            <a href="products.html" class="block bg-gaming-primary bg-opacity-10 text-gaming-primary font-bold px-4 py-2 rounded-lg"><i class="fa-solid fa-box-open w-6"></i> Products</a>
-            <a href="#" class="block text-gray-400 hover:bg-gray-800 hover:text-white px-4 py-2 rounded-lg transition"><i class="fa-solid fa-users w-6"></i> Users</a>
+        <nav class="flex-1 p-4 space-y-2 overflow-y-auto">
+            <a href="dashboard.html" class="flex items-center gap-3 text-gray-400 hover:text-white hover:bg-gray-800 px-4 py-3 rounded-lg transition"><i class="fa-solid fa-chart-line w-5"></i> Dashboard</a>
+            <a href="orders.html" class="flex items-center gap-3 text-gray-400 hover:text-white hover:bg-gray-800 px-4 py-3 rounded-lg transition"><i class="fa-solid fa-cart-shopping w-5"></i> All Orders</a>
+            <a href="products.html" class="flex items-center gap-3 bg-gaming-admin text-white px-4 py-3 rounded-lg font-bold transition"><i class="fa-solid fa-gamepad w-5"></i> Manage Games</a>
+            <a href="users.html" class="flex items-center gap-3 text-gray-400 hover:text-white hover:bg-gray-800 px-4 py-3 rounded-lg transition"><i class="fa-solid fa-users w-5"></i> Customers</a>
+            <a href="payments.html" class="flex items-center gap-3 text-gray-400 hover:text-white hover:bg-gray-800 px-4 py-3 rounded-lg transition"><i class="fa-solid fa-money-bill w-5"></i> Payments</a>
+            <a href="analytics.html" class="flex items-center gap-3 text-gray-400 hover:text-white hover:bg-gray-800 px-4 py-3 rounded-lg transition"><i class="fa-solid fa-chart-pie w-5"></i> Analytics</a>
         </nav>
+        <div class="p-4 border-t border-gray-800">
+            <a href="../index.html" class="flex items-center gap-3 text-gray-400 hover:text-white px-4 py-2 transition"><i class="fa-solid fa-arrow-right-from-bracket w-5"></i> Exit Admin</a>
+        </div>
     </aside>
 
-    <!-- Main Content -->
-    <main class="flex-grow flex flex-col h-screen overflow-y-auto">
+    <main class="flex-1 flex flex-col overflow-hidden">
         
-        <header class="h-16 bg-gaming-card border-b border-gray-800 flex items-center justify-between px-6 sticky top-0 z-10">
-            <div class="flex items-center gap-4">
-                <h1 class="text-xl font-bold">Products & Games</h1>
-            </div>
-            <button class="bg-gaming-primary hover:bg-blue-600 text-white px-4 py-2 rounded text-sm font-bold transition shadow-lg">
-                <i class="fa-solid fa-plus mr-1"></i> Add New Game
-            </button>
+        <header class="bg-gaming-card border-b border-gray-800 h-16 flex items-center justify-between px-6 shrink-0">
+            <h1 class="text-xl font-bold">Game Catalog Management</h1>
+            <div class="w-8 h-8 rounded-full bg-gaming-admin flex items-center justify-center font-bold shadow-[0_0_10px_rgba(139,92,246,0.5)]">A</div>
         </header>
 
-        <div class="p-6">
+        <div class="flex-1 overflow-y-auto p-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
             
-            <!-- Filters & Search -->
-            <div class="bg-gaming-card p-4 rounded-xl border border-gray-800 shadow-lg mb-6 flex flex-col sm:flex-row justify-between items-center gap-4">
-                <div class="relative w-full sm:w-96">
-                    <i class="fa-solid fa-search absolute left-3 top-3 text-gray-500"></i>
-                    <input type="text" placeholder="Search games..." class="w-full bg-gaming-dark border border-gray-700 rounded-lg py-2 pl-10 pr-4 focus:outline-none focus:border-gaming-primary transition text-sm">
-                </div>
-                <div class="flex gap-2 w-full sm:w-auto">
-                    <select class="bg-gaming-dark border border-gray-700 rounded-lg px-4 py-2 text-sm focus:outline-none focus:border-gaming-primary">
-                        <option>All Categories</option>
-                        <option>Mobile Games</option>
-                        <option>PC Games</option>
-                        <option>Gift Cards</option>
-                    </select>
-                </div>
+            <div class="lg:col-span-1 bg-gaming-card border border-gray-800 p-6 rounded-xl shadow-lg h-fit">
+                <h2 class="text-lg font-bold mb-4 border-l-4 border-gaming-admin pl-3">Add New Game</h2>
+                <form id="add-game-form" class="space-y-4">
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1 uppercase tracking-wider">Unique Game ID (Lowercase, no spaces)</label>
+                        <input type="text" id="game-id" placeholder="e.g. valorant, mlbb, genshin" required class="w-full bg-gaming-dark border border-gray-700 rounded p-2.5 text-sm focus:outline-none focus:border-gaming-admin">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1 uppercase tracking-wider">Game Name</label>
+                        <input type="text" id="game-name" placeholder="e.g. Valorant" required class="w-full bg-gaming-dark border border-gray-700 rounded p-2.5 text-sm focus:outline-none focus:border-gaming-admin">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1 uppercase tracking-wider">Publisher</label>
+                        <input type="text" id="game-publisher" placeholder="e.g. Riot Games" required class="w-full bg-gaming-dark border border-gray-700 rounded p-2.5 text-sm focus:outline-none focus:border-gaming-admin">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1 uppercase tracking-wider">Local Image Path</label>
+                        <input type="text" id="game-image" placeholder="e.g. assets/images/valo.jpg" required class="w-full bg-gaming-dark border border-gray-700 rounded p-2.5 text-sm focus:outline-none focus:border-gaming-admin">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1 uppercase tracking-wider">Frontend ID Label</label>
+                        <input type="text" id="game-label" placeholder="e.g. Riot ID, Player ID (Zone ID)" required class="w-full bg-gaming-dark border border-gray-700 rounded p-2.5 text-sm focus:outline-none focus:border-gaming-admin">
+                    </div>
+
+                    <p id="form-message" class="text-sm hidden"></p>
+
+                    <button type="submit" class="w-full bg-gaming-admin text-white py-3 rounded font-bold hover:bg-purple-600 transition shadow-[0_0_15px_rgba(139,92,246,0.3)] mt-2">Create Game Entry</button>
+                </form>
             </div>
 
-            <!-- Product Grid/Table -->
-            <div class="bg-gaming-card rounded-xl border border-gray-800 shadow-lg overflow-hidden">
-                <table class="w-full text-left text-sm">
-                    <thead class="bg-gray-800 text-gray-400">
-                        <tr>
-                            <th class="px-4 py-3">Game / Product</th>
-                            <th class="px-4 py-3">Publisher</th>
-                            <th class="px-4 py-3">Packages</th>
-                            <th class="px-4 py-3">Status</th>
-                            <th class="px-4 py-3 text-right">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-gray-800">
-                        
-                        <!-- Product Row 1 -->
-                        <tr class="hover:bg-gray-800 transition group">
-                            <td class="px-4 py-4">
-                                <div class="flex items-center gap-3">
-                                    <img src="https://via.placeholder.com/40/ef4444/ffffff?text=VAL" class="w-10 h-10 rounded shadow">
-                                    <div>
-                                        <div class="font-bold text-white">Valorant</div>
-                                        <div class="text-xs text-gray-500">PC Game</div>
-                                    </div>
-                                </div>
-                            </td>
-                            <td class="px-4 py-4">Riot Games</td>
-                            <td class="px-4 py-4"><span class="bg-gray-700 text-white px-2 py-1 rounded text-xs">8 Packages</span></td>
-                            <td class="px-4 py-4"><span class="text-green-500 text-xs font-bold"><i class="fa-solid fa-circle text-[8px] mr-1 inline-block align-middle"></i> Active</span></td>
-                            <td class="px-4 py-4 text-right">
-                                <button class="text-gray-400 hover:text-gaming-primary p-2 transition" title="Edit Packages"><i class="fa-solid fa-boxes-stacked"></i></button>
-                                <button class="text-gray-400 hover:text-white p-2 transition" title="Edit Info"><i class="fa-solid fa-pen-to-square"></i></button>
-                                <button class="text-gray-400 hover:text-red-500 p-2 transition" title="Disable"><i class="fa-solid fa-power-off"></i></button>
-                            </td>
-                        </tr>
-
-                        <!-- Product Row 2 -->
-                        <tr class="hover:bg-gray-800 transition group">
-                            <td class="px-4 py-4">
-                                <div class="flex items-center gap-3">
-                                    <img src="https://via.placeholder.com/40/0f172a/10b981?text=MLBB" class="w-10 h-10 rounded shadow">
-                                    <div>
-                                        <div class="font-bold text-white">Mobile Legends</div>
-                                        <div class="text-xs text-gray-500">Mobile Game</div>
-                                    </div>
-                                </div>
-                            </td>
-                            <td class="px-4 py-4">Moonton</td>
-                            <td class="px-4 py-4"><span class="bg-gray-700 text-white px-2 py-1 rounded text-xs">12 Packages</span></td>
-                            <td class="px-4 py-4"><span class="text-green-500 text-xs font-bold"><i class="fa-solid fa-circle text-[8px] mr-1 inline-block align-middle"></i> Active</span></td>
-                            <td class="px-4 py-4 text-right">
-                                <button class="text-gray-400 hover:text-gaming-primary p-2 transition"><i class="fa-solid fa-boxes-stacked"></i></button>
-                                <button class="text-gray-400 hover:text-white p-2 transition"><i class="fa-solid fa-pen-to-square"></i></button>
-                                <button class="text-gray-400 hover:text-red-500 p-2 transition"><i class="fa-solid fa-power-off"></i></button>
-                            </td>
-                        </tr>
-
-                        <!-- Product Row 3 -->
-                        <tr class="hover:bg-gray-800 transition group opacity-50 hover:opacity-100">
-                            <td class="px-4 py-4">
-                                <div class="flex items-center gap-3">
-                                    <img src="https://via.placeholder.com/40/0f172a/f59e0b?text=PUBG" class="w-10 h-10 rounded shadow grayscale">
-                                    <div>
-                                        <div class="font-bold text-white">PUBG Mobile</div>
-                                        <div class="text-xs text-gray-500">Mobile Game</div>
-                                    </div>
-                                </div>
-                            </td>
-                            <td class="px-4 py-4">Tencent</td>
-                            <td class="px-4 py-4"><span class="bg-gray-700 text-white px-2 py-1 rounded text-xs">6 Packages</span></td>
-                            <td class="px-4 py-4"><span class="text-red-500 text-xs font-bold"><i class="fa-solid fa-circle text-[8px] mr-1 inline-block align-middle"></i> Disabled (API Down)</span></td>
-                            <td class="px-4 py-4 text-right">
-                                <button class="text-gray-400 hover:text-gaming-primary p-2 transition"><i class="fa-solid fa-boxes-stacked"></i></button>
-                                <button class="text-gray-400 hover:text-white p-2 transition"><i class="fa-solid fa-pen-to-square"></i></button>
-                                <button class="text-gray-400 hover:text-green-500 p-2 transition" title="Enable"><i class="fa-solid fa-power-off"></i></button>
-                            </td>
-                        </tr>
-
-                    </tbody>
-                </table>
-            </div>
-            
-            <!-- Pagination -->
-            <div class="mt-4 flex justify-between items-center text-sm text-gray-400">
-                <span>Showing 1 to 3 of 45 games</span>
-                <div class="flex gap-1">
-                    <button class="px-3 py-1 bg-gaming-card border border-gray-700 rounded hover:bg-gray-800">Prev</button>
-                    <button class="px-3 py-1 bg-gaming-primary text-white rounded">1</button>
-                    <button class="px-3 py-1 bg-gaming-card border border-gray-700 rounded hover:bg-gray-800">2</button>
-                    <button class="px-3 py-1 bg-gaming-card border border-gray-700 rounded hover:bg-gray-800">3</button>
-                    <button class="px-3 py-1 bg-gaming-card border border-gray-700 rounded hover:bg-gray-800">Next</button>
+            <div class="lg:col-span-2 bg-gaming-card border border-gray-800 p-6 rounded-xl shadow-lg">
+                <h2 class="text-lg font-bold mb-4 border-l-4 border-gaming-admin pl-3">Active Database Inventory</h2>
+                <div id="admin-catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="col-span-full text-center py-12 text-gray-500"><i class="fa-solid fa-circle-notch fa-spin mr-2"></i> Syncing inventory database...</div>
                 </div>
             </div>
 
         </div>
     </main>
 
+    <script src="../assets/js/admin.js"></script>
 </body>
 </html>

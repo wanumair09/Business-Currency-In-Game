@@ -22,10 +22,10 @@
     <!-- Game Banner -->
     <div class="w-full h-48 bg-gradient-to-r from-red-600 to-gray-900 relative">
         <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center px-8 max-w-7xl mx-auto">
-            <img src="https://via.placeholder.com/100/ef4444/ffffff?text=VAL" alt="Valorant" class="w-24 h-24 rounded-lg border-2 border-gaming-neon">
+            <img id="page-game-image" src="assets/images/ml.jpg" alt="Game Logo" class="w-24 h-24 rounded-lg border-2 border-gaming-neon">
             <div class="ml-6">
-                <h1 class="text-3xl font-bold">Valorant</h1>
-                <p class="text-gray-300">Riot Games • Instant Delivery</p>
+                <h1 id="page-game-title" class="text-3xl font-bold">Valorant</h1>
+                <p id="page-game-publisher" class="text-gray-300">Riot Games • Instant Delivery</p>
             </div>
         </div>
     </div>
@@ -101,6 +101,7 @@
     </main>
 
     <!-- LOAD THE SCRIPT -->
+    <script src="api/products/getProducts.js"></script>
     <script src="assets/js/products.js"></script>
 </body>
 </html>

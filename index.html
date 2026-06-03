@@ -42,14 +42,14 @@
                 <div class="hidden md:block">
                     <div class="ml-10 flex items-baseline space-x-6">
                         <a href="index.html" class="text-gaming-neon font-bold text-sm transition">Home</a>
-                        <a href="products.html" class="text-gray-300 hover:text-white text-sm font-medium transition">All Games</a>
-                        <a href="#" class="text-gray-300 hover:text-white text-sm font-medium transition">Promotions <span class="bg-red-500 text-white text-[10px] px-1 rounded ml-1 animate-pulse">HOT</span></a>
+                        <a href="games.html" class="text-gray-300 hover:text-white text-sm font-medium transition">All Games</a>
+                        <a href="promotions.html" class="text-gray-300 hover:text-white text-sm font-medium transition">Promotions <span class="bg-red-500 text-white text-[10px] px-1 rounded ml-1 animate-pulse">HOT</span></a>
                         <a href="order-status.html" class="text-gray-300 hover:text-white text-sm font-medium transition">Track Order</a>
                     </div>
                 </div>
                 
                 <!-- Login/Register -->
-                <div class="hidden md:flex items-center gap-4">
+                <div id="nav-auth-section" class="hidden md:flex items-center gap-4">
                     <a href="login.html" class="text-gray-300 hover:text-white text-sm font-medium transition">Log in</a>
                     <a href="register.html" class="bg-gaming-neon hover:bg-gaming-hover text-gaming-dark px-4 py-2 rounded text-sm font-bold shadow-[0_0_10px_rgba(16,185,129,0.3)] transition-all">Sign Up</a>
                 </div>
@@ -66,7 +66,6 @@
 
     <!-- Hero Section -->
     <header class="relative bg-gaming-dark overflow-hidden py-20 border-b border-gray-800">
-        <!-- Background Gradient Glows -->
         <div class="absolute top-[-10%] left-[-10%] w-96 h-96 bg-gaming-neon rounded-full blur-[120px] opacity-20 pointer-events-none"></div>
         <div class="absolute bottom-[-10%] right-[-10%] w-96 h-96 bg-blue-600 rounded-full blur-[120px] opacity-20 pointer-events-none"></div>
         
@@ -81,30 +80,31 @@
                 The fastest and most secure way to buy Valorant Points, Mobile Legends Diamonds, PUBG UC, and more. No registration required!
             </p>
             
-            <!-- Search Bar -->
             <div class="flex w-full max-w-xl mx-auto shadow-2xl">
                 <div class="relative flex-grow">
                     <i class="fa-solid fa-search absolute left-4 top-4 text-gray-500"></i>
-                    <input type="text" placeholder="Search for a game (e.g. Valorant, MLBB)..." class="w-full bg-gaming-card border border-gray-700 rounded-l-lg py-4 pl-12 pr-4 focus:outline-none focus:border-gaming-neon text-white transition">
+                    
+                    <input type="text" id="home-search-input" placeholder="Search for a game (e.g. Valorant, MLBB)..." class="w-full bg-gaming-card border border-gray-700 rounded-l-lg py-4 pl-12 pr-4 focus:outline-none focus:border-gaming-neon text-white transition">
                 </div>
-                <button class="bg-gaming-neon text-gaming-dark px-8 py-4 rounded-r-lg font-bold hover:bg-gaming-hover transition-colors">Search</button>
+                
+                <button id="home-search-btn" class="bg-gaming-neon text-gaming-dark px-8 py-4 rounded-r-lg font-bold hover:bg-gaming-hover transition-colors">Search</button>
             </div>
         </div>
     </header>
 
     <!-- Popular Games Section -->
-    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 w-full">
+    <main id="games-grid" class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 w-full">
         <div class="flex justify-between items-end mb-8">
             <h2 class="text-2xl font-bold border-l-4 border-gaming-neon pl-3">Trending Games</h2>
-            <a href="products.html" class="text-sm text-gaming-neon hover:underline font-medium">View All <i class="fa-solid fa-arrow-right ml-1"></i></a>
+            <a href="games.html" class="text-sm text-gaming-neon hover:underline font-medium">View All <i class="fa-solid fa-arrow-right ml-1"></i></a>
         </div>
         
         <!-- Game Grid -->
         <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 sm:gap-6">
             
             <!-- MLBB Card -->
-            <a href="products.html" class="group relative bg-gaming-card rounded-xl overflow-hidden shadow-lg border border-gray-800 hover:border-gaming-neon hover:shadow-[0_0_20px_rgba(16,185,129,0.2)] transition-all duration-300 transform hover:-translate-y-1 block">
-                <img src="https://via.placeholder.com/200/0f172a/10b981?text=MLBB" alt="Mobile Legends" class="w-full h-40 object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+            <a href="products.html?game=mlbb" class="group relative bg-gaming-card rounded-xl overflow-hidden shadow-lg border border-gray-800 hover:border-gaming-neon hover:shadow-[0_0_20px_rgba(16,185,129,0.2)] transition-all duration-300 transform hover:-translate-y-1 block">
+                <img src="assets/images/ml.jpg" alt="Mobile Legends" class="w-full h-40 object-cover opacity-80 group-hover:opacity-100 transition-opacity">
                 <div class="p-4">
                     <h3 class="font-bold text-sm sm:text-base truncate">Mobile Legends</h3>
                     <p class="text-xs text-gray-400">Moonton</p>
@@ -112,8 +112,8 @@
             </a>
 
             <!-- Valorant Card -->
-            <a href="products.html" class="group relative bg-gaming-card rounded-xl overflow-hidden shadow-lg border border-gray-800 hover:border-red-500 hover:shadow-[0_0_20px_rgba(239,68,68,0.2)] transition-all duration-300 transform hover:-translate-y-1 block">
-                <img src="https://via.placeholder.com/200/0f172a/ef4444?text=VALORANT" alt="Valorant" class="w-full h-40 object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+            <a href="products.html?game=valorant" class="group relative bg-gaming-card rounded-xl overflow-hidden shadow-lg border border-gray-800 hover:border-red-500 hover:shadow-[0_0_20px_rgba(239,68,68,0.2)] transition-all duration-300 transform hover:-translate-y-1 block">
+                <img src="assets/images/valo.jpg" alt="Valorant" class="w-full h-40 object-cover opacity-80 group-hover:opacity-100 transition-opacity">
                 <div class="p-4">
                     <h3 class="font-bold text-sm sm:text-base truncate">Valorant</h3>
                     <p class="text-xs text-gray-400">Riot Games</p>
@@ -121,8 +121,8 @@
             </a>
 
             <!-- PUBG Card -->
-            <a href="products.html" class="group relative bg-gaming-card rounded-xl overflow-hidden shadow-lg border border-gray-800 hover:border-yellow-500 hover:shadow-[0_0_20px_rgba(245,158,11,0.2)] transition-all duration-300 transform hover:-translate-y-1 block">
-                <img src="https://via.placeholder.com/200/0f172a/f59e0b?text=PUBG" alt="PUBG Mobile" class="w-full h-40 object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+            <a href="products.html?game=pubg" class="group relative bg-gaming-card rounded-xl overflow-hidden shadow-lg border border-gray-800 hover:border-yellow-500 hover:shadow-[0_0_20px_rgba(245,158,11,0.2)] transition-all duration-300 transform hover:-translate-y-1 block">
+                <img src="assets/images/pubg.jpg" alt="PUBG Mobile" class="w-full h-40 object-cover opacity-80 group-hover:opacity-100 transition-opacity">
                 <div class="p-4">
                     <h3 class="font-bold text-sm sm:text-base truncate">PUBG Mobile</h3>
                     <p class="text-xs text-gray-400">Tencent</p>
@@ -130,8 +130,8 @@
             </a>
 
             <!-- Free Fire Card -->
-            <a href="products.html" class="group relative bg-gaming-card rounded-xl overflow-hidden shadow-lg border border-gray-800 hover:border-pink-500 hover:shadow-[0_0_20px_rgba(236,72,153,0.2)] transition-all duration-300 transform hover:-translate-y-1 block">
-                <img src="https://via.placeholder.com/200/0f172a/ec4899?text=FREE+FIRE" alt="Free Fire" class="w-full h-40 object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+            <a href="products.html?game=freefire" class="group relative bg-gaming-card rounded-xl overflow-hidden shadow-lg border border-gray-800 hover:border-pink-500 hover:shadow-[0_0_20px_rgba(236,72,153,0.2)] transition-all duration-300 transform hover:-translate-y-1 block">
+                <img src="assets/images/ff.png" alt="Free Fire" class="w-full h-40 object-cover opacity-80 group-hover:opacity-100 transition-opacity">
                 <div class="p-4">
                     <h3 class="font-bold text-sm sm:text-base truncate">Free Fire</h3>
                     <p class="text-xs text-gray-400">Garena</p>
@@ -139,8 +139,8 @@
             </a>
 
             <!-- Steam Card -->
-            <a href="products.html" class="group relative bg-gaming-card rounded-xl overflow-hidden shadow-lg border border-gray-800 hover:border-blue-500 hover:shadow-[0_0_20px_rgba(59,130,246,0.2)] transition-all duration-300 transform hover:-translate-y-1 block">
-                <img src="https://via.placeholder.com/200/0f172a/3b82f6?text=STEAM" alt="Steam Wallet" class="w-full h-40 object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+            <a href="products.html?game=steam" class="group relative bg-gaming-card rounded-xl overflow-hidden shadow-lg border border-gray-800 hover:border-blue-500 hover:shadow-[0_0_20px_rgba(59,130,246,0.2)] transition-all duration-300 transform hover:-translate-y-1 block">
+                <img src="assets/images/steam.jpg" alt="Steam Wallet" class="w-full h-40 object-cover opacity-80 group-hover:opacity-100 transition-opacity">
                 <div class="p-4">
                     <h3 class="font-bold text-sm sm:text-base truncate">Steam Wallet</h3>
                     <p class="text-xs text-gray-400">Valve</p>
@@ -148,8 +148,8 @@
             </a>
 
             <!-- Roblox Card -->
-            <a href="products.html" class="group relative bg-gaming-card rounded-xl overflow-hidden shadow-lg border border-gray-800 hover:border-purple-500 hover:shadow-[0_0_20px_rgba(168,85,247,0.2)] transition-all duration-300 transform hover:-translate-y-1 block">
-                <img src="https://via.placeholder.com/200/0f172a/a855f7?text=ROBLOX" alt="Roblox" class="w-full h-40 object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+            <a href="products.html?game=roblox" class="group relative bg-gaming-card rounded-xl overflow-hidden shadow-lg border border-gray-800 hover:border-purple-500 hover:shadow-[0_0_20px_rgba(168,85,247,0.2)] transition-all duration-300 transform hover:-translate-y-1 block">
+                <img src="assets/images/roblox.png" alt="Roblox" class="w-full h-40 object-cover opacity-80 group-hover:opacity-100 transition-opacity">
                 <div class="p-4">
                     <h3 class="font-bold text-sm sm:text-base truncate">Roblox</h3>
                     <p class="text-xs text-gray-400">Roblox Corp</p>
@@ -193,6 +193,49 @@
         </div>
     </section>
 
+    <div id="chat-widget" class="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+        
+        <div id="chat-window" class="hidden w-80 sm:w-96 bg-gaming-card border border-gray-700 rounded-xl shadow-2xl mb-4 flex-col h-[28rem] overflow-hidden transition-all duration-300 transform translate-y-4 opacity-0">
+            
+            <div class="bg-gaming-neon text-gaming-dark p-4 font-bold flex justify-between items-center shadow-md z-10">
+                <span class="flex items-center gap-2"><i class="fa-solid fa-headset"></i> Nexus Support</span>
+                <button id="close-chat" class="hover:text-white transition transform hover:rotate-90"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            
+            <div id="chat-messages" class="flex-1 min-h-0 overflow-y-auto p-4 space-y-4 bg-gaming-dark text-sm scroll-smooth">
+                <div class="flex gap-3">
+                    <div class="w-8 h-8 rounded-full bg-gaming-neon text-gaming-dark flex items-center justify-center shrink-0 shadow-lg"><i class="fa-solid fa-robot text-sm"></i></div>
+                    <div class="flex flex-col gap-2 max-w-[85%]">
+                        <div class="bg-gray-800 text-gray-200 p-3 rounded-xl rounded-tl-none shadow-md border border-gray-700 leading-relaxed">
+                            Hi there, gamer! 👋 How can I help you level up today? Choose a topic below or type your question!
+                        </div>
+                        <div class="flex flex-wrap gap-2 mt-1">
+                            <button onclick="sendQuickReply('Refunds')" class="bg-gaming-card border border-gaming-neon text-gaming-neon text-xs px-3 py-1.5 rounded-full hover:bg-gaming-neon hover:text-gaming-dark transition shadow-sm">Refunds</button>
+                            <button onclick="sendQuickReply('Delivery Time')" class="bg-gaming-card border border-gaming-neon text-gaming-neon text-xs px-3 py-1.5 rounded-full hover:bg-gaming-neon hover:text-gaming-dark transition shadow-sm">Delivery Time</button>
+                            <button onclick="sendQuickReply('Payment Methods')" class="bg-gaming-card border border-gaming-neon text-gaming-neon text-xs px-3 py-1.5 rounded-full hover:bg-gaming-neon hover:text-gaming-dark transition shadow-sm">Payment Methods</button>
+                            <button onclick="sendQuickReply('Talk to Agent')" class="bg-gaming-card border border-gray-500 text-gray-300 text-xs px-3 py-1.5 rounded-full hover:bg-gray-300 hover:text-gaming-dark transition shadow-sm">Talk to Agent</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="p-3 border-t border-gray-700 bg-gaming-card">
+                <form id="chat-form" class="flex gap-2 relative">
+                    <input type="text" id="chat-input" placeholder="Ask a question..." required class="flex-1 bg-gaming-dark border border-gray-700 rounded-full pl-4 pr-10 py-2.5 text-sm focus:outline-none focus:border-gaming-neon text-white transition">
+                    <button type="submit" class="absolute right-1 top-1 w-9 h-9 bg-gaming-neon text-gaming-dark rounded-full flex items-center justify-center hover:bg-gaming-hover transition shadow-md">
+                        <i class="fa-solid fa-paper-plane text-xs ml-0.5"></i>
+                    </button>
+                </form>
+            </div>
+            
+        </div>
+
+        <button id="toggle-chat" class="w-14 h-14 bg-gaming-neon text-gaming-dark rounded-full shadow-[0_0_20px_rgba(16,185,129,0.5)] hover:bg-gaming-hover hover:scale-110 transition-all duration-300 text-2xl flex items-center justify-center relative">
+            <i class="fa-solid fa-comment-dots"></i>
+            <span class="absolute top-0 right-0 w-4 h-4 bg-red-500 rounded-full border-2 border-gaming-dark animate-pulse"></span>
+        </button>
+        
+    </div>
     <!-- Footer -->
     <footer class="bg-gaming-card border-t border-gray-800 pt-16 pb-8 mt-auto">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -217,8 +260,8 @@
                     <h4 class="font-bold mb-4 text-white">Quick Links</h4>
                     <ul class="space-y-2 text-sm text-gray-400">
                         <li><a href="index.html" class="hover:text-gaming-neon transition">Home</a></li>
-                        <li><a href="products.html" class="hover:text-gaming-neon transition">All Games</a></li>
-                        <li><a href="#" class="hover:text-gaming-neon transition">Promotions</a></li>
+                        <li><a href="games.html" class="hover:text-gaming-neon transition">All Games</a></li>
+                        <li><a href="promotions.html" class="hover:text-gaming-neon transition">Promotions</a></li>
                         <li><a href="order-status.html" class="hover:text-gaming-neon transition">Track Order</a></li>
                     </ul>
                 </div>
@@ -229,8 +272,8 @@
                     <ul class="space-y-2 text-sm text-gray-400">
                         <li><a href="faq.html" class="hover:text-gaming-neon transition">FAQ & Help Center</a></li>
                         <li><a href="contact.html" class="hover:text-gaming-neon transition">Contact Us</a></li>
-                        <li><a href="#" class="hover:text-gaming-neon transition">Refund Policy</a></li>
-                        <li><a href="#" class="hover:text-gaming-neon transition">Terms of Service</a></li>
+                        <li><a href="refund-policy.html" class="hover:text-gaming-neon transition">Refund Policy</a></li>
+                        <li><a href="terms-of-service.html" class="hover:text-gaming-neon transition">Terms of Service</a></li>
                     </ul>
                 </div>
 
@@ -240,11 +283,11 @@
                     <ul class="space-y-3 text-sm text-gray-400">
                         <li class="flex items-start gap-3">
                             <i class="fa-solid fa-envelope mt-1 text-gaming-neon"></i>
-                            <span>support@nexustopup.com</span>
+                            <span>kentangzz@gmail.com</span>
                         </li>
                         <li class="flex items-start gap-3">
                             <i class="fa-brands fa-whatsapp mt-1 text-gaming-neon"></i>
-                            <span>+60 12-345 6789 (Chat Only)</span>
+                            <span>+60 16-936 0144 (Chat Only)</span>
                         </li>
                         <li class="flex items-start gap-3">
                             <i class="fa-solid fa-clock mt-1 text-gaming-neon"></i>
@@ -262,4 +305,7 @@
     </footer>
 
 </body>
+<script src="assets/js/navbar.js"></script>
+<script src="assets/js/chat.js"></script>
+<script src="assets/js/search.js"></script>
 </html>

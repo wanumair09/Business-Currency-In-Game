@@ -5,62 +5,35 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login | NexusTopUp</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = { darkMode: 'class', theme: { extend: { colors: { gaming: { dark: '#0f172a', card: '#1e293b', neon: '#10b981', hover: '#34d399' } } } } }
-    </script>
+    <script>tailwind.config = { darkMode: 'class', theme: { extend: { colors: { gaming: { dark: '#0f172a', card: '#1e293b', neon: '#10b981', hover: '#34d399' } } } } }</script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body class="bg-gaming-dark text-white font-sans antialiased flex flex-col min-h-screen">
+<body class="bg-gaming-dark text-white font-sans antialiased flex items-center justify-center min-h-screen p-4">
 
-    <nav class="p-4 absolute top-0 w-full">
-        <div class="max-w-7xl mx-auto flex justify-center">
-            <a href="index.html" class="font-bold text-2xl tracking-wider"><i class="fa-solid fa-gamepad text-gaming-neon mr-2"></i>NEXUS<span class="text-gaming-neon">TOPUP</span></a>
+    <div class="w-full max-w-md bg-gaming-card p-8 rounded-2xl border border-gray-800 shadow-2xl">
+        <div class="text-center mb-8">
+            <a href="index.html" class="font-bold text-2xl tracking-wider inline-block mb-2"><i class="fa-solid fa-gamepad text-gaming-neon mr-2"></i>NEXUS<span class="text-gaming-neon">TOPUP</span></a>
+            <p class="text-gray-400">Welcome back, gamer.</p>
         </div>
-    </nav>
 
-    <main class="flex-grow flex items-center justify-center px-4">
-        <div class="w-full max-w-md bg-gaming-card p-8 rounded-2xl border border-gray-800 shadow-2xl mt-16">
-            <h1 class="text-2xl font-bold mb-2 text-center">Welcome Back</h1>
-            <p class="text-gray-400 text-center mb-8 text-sm">Login to access your saved IDs and order history.</p>
-
-            <form action="profile.html">
-                <div class="mb-4">
-                    <label class="block text-sm text-gray-400 mb-1">Email Address</label>
-                    <div class="relative">
-                        <i class="fa-solid fa-envelope absolute left-3 top-3.5 text-gray-500"></i>
-                        <input type="email" placeholder="gamer@example.com" class="w-full bg-gaming-dark border border-gray-700 rounded p-3 pl-10 focus:outline-none focus:border-gaming-neon transition" required>
-                    </div>
-                </div>
-                <div class="mb-6">
-                    <div class="flex justify-between items-center mb-1">
-                        <label class="block text-sm text-gray-400">Password</label>
-                        <a href="#" class="text-xs text-gaming-neon hover:underline">Forgot?</a>
-                    </div>
-                    <div class="relative">
-                        <i class="fa-solid fa-lock absolute left-3 top-3.5 text-gray-500"></i>
-                        <input type="password" placeholder="••••••••" class="w-full bg-gaming-dark border border-gray-700 rounded p-3 pl-10 focus:outline-none focus:border-gaming-neon transition" required>
-                    </div>
-                </div>
-                <button type="submit" class="w-full bg-gaming-neon hover:bg-gaming-hover text-gaming-dark py-3 rounded font-bold transition shadow-[0_0_10px_rgba(16,185,129,0.3)] mb-4">Login</button>
-            </form>
-
-            <div class="relative flex items-center py-4">
-                <div class="flex-grow border-t border-gray-700"></div>
-                <span class="flex-shrink-0 mx-4 text-gray-500 text-sm">Or continue with</span>
-                <div class="flex-grow border-t border-gray-700"></div>
+        <form id="login-form" class="space-y-4">
+            <div>
+                <label class="block text-sm text-gray-400 mb-1">Email</label>
+                <input type="email" id="login-email" required class="w-full bg-gaming-dark border border-gray-700 rounded p-3 focus:outline-none focus:border-gaming-neon">
             </div>
-
-            <div class="flex gap-4 mb-6">
-                <button class="flex-1 bg-[#5865F2] hover:bg-[#4752C4] text-white py-2 rounded font-bold transition flex items-center justify-center gap-2">
-                    <i class="fa-brands fa-discord"></i> Discord
-                </button>
-                <button class="flex-1 bg-white hover:bg-gray-200 text-gray-900 py-2 rounded font-bold transition flex items-center justify-center gap-2">
-                    <i class="fa-brands fa-google"></i> Google
-                </button>
+            <div>
+                <label class="block text-sm text-gray-400 mb-1">Password</label>
+                <input type="password" id="login-password" required class="w-full bg-gaming-dark border border-gray-700 rounded p-3 focus:outline-none focus:border-gaming-neon">
             </div>
+            
+            <p id="login-error" class="text-red-500 text-sm hidden"></p>
 
-            <p class="text-center text-gray-400 text-sm">Don't have an account? <a href="register.html" class="text-gaming-neon hover:underline font-bold">Sign up</a></p>
-        </div>
-    </main>
+            <button type="submit" class="w-full bg-gaming-neon text-gaming-dark py-3 rounded font-bold hover:bg-gaming-hover transition mt-4">Login</button>
+        </form>
+
+        <p class="text-center text-gray-400 mt-6 text-sm">Don't have an account? <a href="register.html" class="text-gaming-neon hover:underline">Register here</a></p>
+    </div>
+
+    <script src="assets/js/auth.js"></script>
 </body>
 </html>

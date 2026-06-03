@@ -23,7 +23,7 @@
             <h2 class="text-xl font-bold mb-4 border-l-4 border-gaming-neon pl-3">Order Details</h2>
             <div class="bg-gaming-dark p-4 rounded flex justify-between items-center border border-gray-700">
                 <div class="flex items-center gap-4">
-                    <img src="https://via.placeholder.com/50/ef4444/ffffff?text=VAL" class="rounded">
+                    <img id="checkout-game-image" src="https://via.placeholder.com/50/ef4444/ffffff?text=VAL" class="w-12 h-12 rounded object-cover shadow">
                     <div>
                         <!-- ADDED IDs HERE -->
                         <h3 id="checkout-item-title" class="font-bold">Valorant - 1050 VP</h3>
@@ -67,6 +67,8 @@
     </main>
 
     <!-- LOAD THE SCRIPT -->
+    <script src="api/orders/createOrder.js"></script>
+
     <script src="assets/js/checkout.js"></script>
 </body>
 </html>
